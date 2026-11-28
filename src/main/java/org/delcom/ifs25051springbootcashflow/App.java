@@ -3,6 +3,7 @@ package org.delcom.ifs25051springbootcashflow;
 import com.vaadin.flow.component.dependency.StyleSheet;
 import com.vaadin.flow.component.page.AppShellConfigurator;
 import com.vaadin.flow.component.page.Meta;
+import com.vaadin.flow.server.AppShellSettings;
 import com.vaadin.flow.server.PWA;
 import com.vaadin.flow.theme.lumo.Lumo;
 import org.springframework.boot.SpringApplication;
@@ -14,6 +15,14 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @Meta(name = "description", content = "Aplikasi Cashflow untuk mencatat pemasukan, pengeluaran, dan saldo keuangan pribadi.")
 @PWA(name = "Cashflow", shortName = "Cashflow", iconPath = "icons/icon.png")
 public class App implements AppShellConfigurator {
+
+    /** Judul bawaan yang langsung ada di HTML awal (sebelum @PageTitle view diterapkan lewat JS). */
+    static final String DEFAULT_PAGE_TITLE = "Cashflow";
+
+    @Override
+    public void configurePage(AppShellSettings settings) {
+        settings.setPageTitle(DEFAULT_PAGE_TITLE);
+    }
 
     public static void main(String[] args) throws Exception {
         DotEnv.load();
