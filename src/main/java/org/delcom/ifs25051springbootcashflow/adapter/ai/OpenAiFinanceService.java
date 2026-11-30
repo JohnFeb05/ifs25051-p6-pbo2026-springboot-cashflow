@@ -5,6 +5,8 @@ import org.delcom.ifs25051springbootcashflow.domain.entity.TransactionType;
 import org.delcom.ifs25051springbootcashflow.domain.exception.ValidationException;
 import org.delcom.ifs25051springbootcashflow.domain.repository.IFinanceAiService;
 
+import org.springframework.util.StringUtils;
+
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.net.URI;
@@ -62,7 +64,7 @@ public class OpenAiFinanceService implements IFinanceAiService {
         String body = buildRequestBody(model, prompt);
         HttpResponse<String> response;
         try {
-            HttpRequest request = HttpRequest.newBuilder(URI.create(endpoint.replaceAll("/+$", "") + "/chat/completions"))
+            HttpRequest request = HttpRequest.newBuilder(URI.create(StringUtils.trimTrailingCharacter(endpoint, '/') + "/chat/completions"))
                     .timeout(timeout)
                     .header("Content-Type", "application/json")
                     .header("Authorization", "Bearer " + apiKey)

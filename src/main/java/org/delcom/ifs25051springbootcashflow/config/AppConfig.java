@@ -17,6 +17,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.util.StringUtils;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
@@ -96,7 +97,7 @@ public class AppConfig {
             @Override
             public void addResourceHandlers(ResourceHandlerRegistry registry) {
                 // Pastikan lokasi selalu berakhir dengan tepat satu "/", ada atau tidaknya foldernya.
-                String location = fileStorage.root().toUri().toString().replaceAll("/+$", "") + "/";
+                String location = StringUtils.trimTrailingCharacter(fileStorage.root().toUri().toString(), '/') + "/";
                 registry.addResourceHandler("/uploads/**").addResourceLocations(location);
             }
         };
